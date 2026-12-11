@@ -1,6 +1,6 @@
 {
   "name": "rusthelper",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Локальный помощник для игроков Rust: игроки, команда, серверы, рейды и заметки карты",
   "main": "main.js",
   "author": "RustHelper contributors",
@@ -19,9 +19,32 @@
   "build": {
     "appId": "com.rusthelper.desktop",
     "productName": "RustHelper",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "renderer.js", "index.html", "styles.css", "package.json"],
-    "win": { "target": ["nsis"], "artifactName": "RustHelper-Setup-${version}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "RustHelper-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "language": "Russian",
+      "installerLanguages": [
+        "ru_RU"
+      ]
+    }
   }
 }
