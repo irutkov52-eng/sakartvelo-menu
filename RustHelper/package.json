@@ -41,7 +41,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "language": "Russian",
+      "language": 1049,
       "installerLanguages": [
         "ru_RU"
       ]
