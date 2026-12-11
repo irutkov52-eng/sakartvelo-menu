@@ -1,15 +1,27 @@
 {
-  "name": "rusthelper-prototype",
-  "version": "0.1.0",
-  "private": false,
-  "description": "Prototype backend for a Rust companion app",
-  "main": "server.js",
+  "name": "rusthelper",
+  "version": "0.3.0",
+  "description": "Локальный помощник для игроков Rust: игроки, команда, серверы, рейды и заметки карты",
+  "main": "main.js",
+  "author": "RustHelper contributors",
+  "license": "MIT",
   "scripts": {
-    "start": "node server.js"
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
   },
   "dependencies": {
-    "@liamcottle/rustplus.js": "^2.0.0",
-    "express": "^4.21.2",
-    "ws": "^8.18.0"
+    "better-sqlite3": "^11.8.1"
+  },
+  "build": {
+    "appId": "com.rusthelper.desktop",
+    "productName": "RustHelper",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "renderer.js", "index.html", "styles.css", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "RustHelper-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
   }
 }
